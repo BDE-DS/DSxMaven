@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maven Consulting Services x Digital Scholar | AI Training Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #0E1117;
+    --ink-light:  #3A3F4B;
+    --surface:    #F7F5F0;
+    --white:      #FFFFFF;
+    --gold:       #C9A84C;
+    --gold-light: #F0DFA0;
+    --gold-pale:  #FAF6E8;
+    --rule:       #E0DAD0;
+    --m1:         #1B3A5C;
+    --m2:         #1A4A3A;
+    --m3:         #3B1F5E;
+    --m4:         #5C2A1A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 72px 48px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(28px, 4.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  .hero-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.78);
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    background: rgba(201,168,76,0.08);
+  }
+  .pill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── OVERVIEW STRIP ── */
+  .overview {
+    background: var(--gold);
+    padding: 0 48px;
+  }
+  .overview-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .ov-item {
+    padding: 22px 0 22px 24px;
+    border-right: 1px solid rgba(14,17,23,0.12);
+  }
+  .ov-item:first-child { padding-left: 0; }
+  .ov-item:last-child { border-right: none; }
+  .ov-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(14,17,23,0.55);
+    margin-bottom: 3px;
+  }
+  .ov-value {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 48px 80px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── MODULE CARD ── */
+  .module {
+    margin-bottom: 40px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .module-header {
+    padding: 28px 32px 24px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .module-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 5px 11px;
+    border-radius: 6px;
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .m1 .module-num { background: rgba(27,58,92,0.1);  color: var(--m1); }
+  .m2 .module-num { background: rgba(26,74,58,0.1);  color: var(--m2); }
+  .m3 .module-num { background: rgba(59,31,94,0.1);  color: var(--m3); }
+  .m4 .module-num { background: rgba(92,42,26,0.1);  color: var(--m4); }
+
+  .module-title-block {}
+  .module-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .module-objective {
+    font-size: 13.5px;
+    color: var(--ink-light);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* accent bar under header */
+  .module-accent {
+    height: 2px;
+    margin: 0 32px;
+  }
+  .m1 .module-accent { background: var(--m1); }
+  .m2 .module-accent { background: var(--m2); }
+  .m3 .module-accent { background: var(--m3); }
+  .m4 .module-accent { background: var(--m4); }
+
+  .module-body {
+    padding: 24px 32px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .col-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(14,17,23,0.38);
+    margin-bottom: 14px;
+  }
+
+  .topic-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .topic-list li {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    padding-left: 14px;
+    position: relative;
+  }
+  .topic-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 9px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+  }
+  .m1 .topic-list li::before { background: var(--m1); }
+  .m2 .topic-list li::before { background: var(--m2); }
+  .m3 .topic-list li::before { background: var(--m3); }
+  .m4 .topic-list li::before { background: var(--m4); }
+
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .outcome-box {
+    padding: 16px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .m1 .outcome-box { background: rgba(27,58,92,0.06); border-left: 3px solid var(--m1); }
+  .m2 .outcome-box { background: rgba(26,74,58,0.06); border-left: 3px solid var(--m2); }
+  .m3 .outcome-box { background: rgba(59,31,94,0.06); border-left: 3px solid var(--m3); }
+  .m4 .outcome-box { background: rgba(92,42,26,0.06); border-left: 3px solid var(--m4); }
+
+  .outcome-box .col-label { margin-bottom: 7px; }
+
+  .tools-section {}
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 0;
+  }
+  .tool-tag {
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 100px;
+    border: 1px solid var(--rule);
+    color: var(--ink-light);
+    background: var(--surface);
+  }
+
+  /* ── PRICING BLOCK ── */
+  .pricing {
+    margin-top: 56px;
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 40px 40px 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+  }
+  .pricing-left {}
+  .pricing-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .pricing-amount {
+    font-family: 'Sora', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .pricing-note {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.45);
+  }
+  .pricing-right {
+    text-align: right;
+  }
+  .pricing-includes {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    line-height: 1.9;
+  }
+  .pricing-includes strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 48px 40px;
+    font-size: 12px;
+    color: rgba(14,17,23,0.35);
+    border-top: 1px solid var(--rule);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  @media (max-width: 640px) {
+    .hero, .overview { padding-left: 24px; padding-right: 24px; }
+    .main { padding: 40px 24px 60px; }
+    .overview-inner { grid-template-columns: 1fr 1fr; }
+    .module-body { grid-template-columns: 1fr; }
+    .pricing { grid-template-columns: 1fr; }
+    .pricing-right { text-align: left; }
+    .module-header { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Digital Scholar x Maven Consulting Services</p>
+    <h1 class="hero-title">AI Training <span>Curriculum</span></h1>
+    <p class="hero-sub">Study Abroad Consulting . Corporate AI Program</p>
+    <p class="hero-desc">A single-day, hands-on AI program built for every function at Maven. From counseling and application processing to visa operations and leadership. The team moves from occasional AI use to a structured daily practice, with workflows ready to deploy from the next working day.</p>
+    <div class="hero-pills">
+      <span class="pill"><span class="pill-dot"></span>Non-Technical Audience</span>
+      <span class="pill"><span class="pill-dot"></span>Live Demonstrations Throughout</span>
+      <span class="pill"><span class="pill-dot"></span>Domain-Specific Examples</span>
+      <span class="pill"><span class="pill-dot"></span>Immediate Implementation Focus</span>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW STRIP -->
+<div class="overview">
+  <div class="overview-inner">
+    <div class="ov-item">
+      <div class="ov-label">Duration</div>
+      <div class="ov-value">5 Hours</div>
+    </div>
+    <div class="ov-item">
+      <div class="ov-label">Total Modules</div>
+      <div class="ov-value">4 Modules</div>
+    </div>
+    <div class="ov-item">
+      <div class="ov-label">Team Size</div>
+      <div class="ov-value">10 to 13 Participants</div>
+    </div>
+    <div class="ov-item">
+      <div class="ov-label">Delivery</div>
+      <div class="ov-value">Live, Instructor-Led</div>
+    </div>
+  </div>
+</div>
+
+<!-- CURRICULUM -->
+<main class="main">
+
+  <p class="section-label">Curriculum</p>
+
+  <!-- MODULE 1 -->
+  <div class="module m1">
+    <div class="module-header">
+      <span class="module-num">Module 01</span>
+      <div class="module-title-block">
+        <h2 class="module-title">AI Literacy and Prompt Engineering</h2>
+        <p class="module-objective">Build a shared AI foundation across the full team and give every participant the prompting discipline to generate accurate, usable outputs from day one.</p>
+      </div>
+    </div>
+    <div class="module-accent"></div>
+    <div class="module-body">
+      <div class="left-col">
+        <p class="col-label">Topics Covered</p>
+        <ul class="topic-list">
+          <li>The AI landscape in 2025. LLMs, Generative AI, and Agentic AI mapped to study abroad workflows, no technical jargon</li>
+          <li>The delegation mindset. Shifting from query-based prompting to task delegation using role-based and context-based techniques</li>
+          <li>The C.R.A.F.T. Framework. Curate, Refine, Audience, Feedback, Track. Applied live to Maven tasks like student shortlists and visa checklists</li>
+          <li>Prompt iteration discipline. Diagnosing weak outputs and refining them without starting over</li>
+          <li>AI governance. What student data, passport details, and case documents must never enter an LLM</li>
+        </ul>
+      </div>
+      <div class="right-col">
+        <div class="outcome-box">
+          <p class="col-label">Outcome</p>
+          Every participant writes a C.R.A.F.T.-structured prompt for a real task from their own role and gets a usable, ready-to-send output before this module ends.
+        </div>
+        <div class="tools-section">
+          <p class="col-label">Tools Covered</p>
+          <div class="tools-grid">
+            <span class="tool-tag">ChatGPT</span>
+            <span class="tool-tag">Claude</span>
+            <span class="tool-tag">Gemini</span>
+            <span class="tool-tag">Perplexity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div class="module m2">
+    <div class="module-header">
+      <span class="module-num">Module 02</span>
+      <div class="module-title-block">
+        <h2 class="module-title">The GenAI Landscape</h2>
+        <p class="module-objective">Give every participant a working map of the GenAI ecosystem so they know exactly which tool to deploy for which task, without guesswork or overlap.</p>
+      </div>
+    </div>
+    <div class="module-accent"></div>
+    <div class="module-body">
+      <div class="left-col">
+        <p class="col-label">Topics Covered</p>
+        <ul class="topic-list">
+          <li>The five GenAI categories. Text, deep research, document intelligence, audio, and automation. Each mapped to Maven's actual use cases</li>
+          <li>AI-powered research workflows. Multi-step research prompting to retrieve verified university data, intake windows, and scholarship options faster than manual search</li>
+          <li>Document intelligence for application and visa teams. Query embassy guidelines and university brochures directly using RAG-based tools, without reading cover to cover</li>
+          <li>The GenAI tool selection matrix. A practical framework for choosing the right tool based on task type</li>
+          <li>What the most productive study abroad consultants globally are automating right now, and what Maven can replicate immediately</li>
+        </ul>
+      </div>
+      <div class="right-col">
+        <div class="outcome-box">
+          <p class="col-label">Outcome</p>
+          Every participant leaves with a role-specific GenAI toolkit and a tool selection decision framework they can apply the same afternoon.
+        </div>
+        <div class="tools-section">
+          <p class="col-label">Tools Covered</p>
+          <div class="tools-grid">
+            <span class="tool-tag">ChatGPT</span>
+            <span class="tool-tag">Gemini</span>
+            <span class="tool-tag">Perplexity</span>
+            <span class="tool-tag">NotebookLM</span>
+            <span class="tool-tag">Gemini Deep Research</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 3 -->
+  <div class="module m3">
+    <div class="module-header">
+      <span class="module-num">Module 03</span>
+      <div class="module-title-block">
+        <h2 class="module-title">Claude Masterclass</h2>
+        <p class="module-objective">Move the team beyond single-turn AI use into a fully configured Claude workspace that retains context, executes repeating tasks automatically, and connects to tools Maven already uses.</p>
+      </div>
+    </div>
+    <div class="module-accent"></div>
+    <div class="module-body">
+      <div class="left-col">
+        <p class="col-label">Topics Covered</p>
+        <ul class="topic-list">
+          <li>The 3 Claude Products. Claude Chat for drafting, Claude Cowork for file and folder-based execution, Claude Code for data-heavy tasks. Knowing which to open is the first discipline</li>
+          <li>The 3-Layer Memory Architecture. Global Instructions, Project-level claude.md files, and Skills. Built live during the session for every participant</li>
+          <li>The TAR Framework. Trigger, Action, Result. At least one Skill built live for a task the counseling team runs daily</li>
+          <li>MCP Connectors. Connecting Claude to Google Drive and Gmail via the Model Context Protocol, ending manual copy-paste between tools</li>
+          <li>The Pipeline Method. Raw, Context, Deliverables, Archive folder structure for organised, repeatable, team-transferable workflows</li>
+        </ul>
+      </div>
+      <div class="right-col">
+        <div class="outcome-box">
+          <p class="col-label">Outcome</p>
+          Every participant leaves with a configured Claude workspace, a working global instruction set, and at least one live Skill built and tested on a real Maven task.
+        </div>
+        <div class="tools-section">
+          <p class="col-label">Tools Covered</p>
+          <div class="tools-grid">
+            <span class="tool-tag">Claude Chat</span>
+            <span class="tool-tag">Claude Cowork</span>
+            <span class="tool-tag">Claude Code</span>
+            <span class="tool-tag">Google Drive MCP</span>
+            <span class="tool-tag">Gmail MCP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 4 -->
+  <div class="module m4">
+    <div class="module-header">
+      <span class="module-num">Module 04</span>
+      <div class="module-title-block">
+        <h2 class="module-title">Elevating the Student Experience with AI</h2>
+        <p class="module-objective">Apply the full toolkit to Maven's student journey end to end, from first inquiry to visa clearance, and build the workflows, templates, and SOPs the team deploys immediately after the session.</p>
+      </div>
+    </div>
+    <div class="module-accent"></div>
+    <div class="module-body">
+      <div class="left-col">
+        <p class="col-label">Topics Covered</p>
+        <ul class="topic-list">
+          <li>AI-assisted counseling intelligence. Structured university comparison briefs and student-specific shortlists using chained prompting. What took two hours now takes fifteen minutes</li>
+          <li>High-volume communication without losing personalisation. A reusable prompt library for student emails, parent updates, and document reminder sequences</li>
+          <li>Application and visa workflow acceleration. AI-generated document checklists, case preparation summaries, and country-specific visa guides that update as policies change</li>
+          <li>Knowledge base architecture. Structuring university data, scholarship information, and admission calendars in NotebookLM and Claude Projects for instant team-wide retrieval</li>
+          <li>SOP creation and meeting documentation. Converting raw notes and recurring processes into structured SOPs, reducing single-person dependency</li>
+        </ul>
+      </div>
+      <div class="right-col">
+        <div class="outcome-box">
+          <p class="col-label">Outcome</p>
+          The team walks away with a live prompt library, two deployment-ready communication templates, a working knowledge base structure, and a clear implementation plan for the first two weeks.
+        </div>
+        <div class="tools-section">
+          <p class="col-label">Tools Covered</p>
+          <div class="tools-grid">
+            <span class="tool-tag">Claude</span>
+            <span class="tool-tag">ChatGPT</span>
+            <span class="tool-tag">NotebookLM</span>
+            <span class="tool-tag">Perplexity</span>
+            <span class="tool-tag">Google Workspace</span>
+            <span class="tool-tag">Fireflies.ai</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing">
+    <div class="pricing-left">
+      <p class="pricing-eyebrow">Training Investment</p>
+      <p class="pricing-amount">INR 3,50,000</p>
+      <p class="pricing-note">Plus 18% GST applicable</p>
+    </div>
+    <div class="pricing-right">
+      <p class="pricing-includes">
+        <strong>5 Hours</strong> . Live Instructor-Led Delivery<br>
+        <strong>4 Modules</strong> . Full Curriculum Coverage<br>
+        <strong>Prompt Library</strong> . Ready-to-Use Templates<br>
+        <strong>Post-Session</strong> . Reference Materials Included
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Prepared by <strong>Rishi Jain, Digital Scholar</strong> &nbsp;.&nbsp; Confidential. Prepared exclusively for Maven Consulting Services &nbsp;.&nbsp; <a href="mailto:bde@digitalscholar.in">bde@digitalscholar.in</a>
+</footer>
+
+</body>
+</html>
